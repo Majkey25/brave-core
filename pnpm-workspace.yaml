@@ -66,6 +66,8 @@ overrides:
   # Security-related overrides.
   'axios': '1.20.0'
   'body-parser': '1.20.9'
+  'css-what': '8.1.0'
+  'domutils': '4.1.2'
   'glob': '14.0.6'
   'http-proxy-middleware': '2.0.12'
   'minimatch': '11.0.10'
@@ -148,3 +150,7 @@ updateNotifier: false
 # Skip verifying that installed dependencies match the lockfile before scripts
 # run. The check takes some time, we can't run it on each build/test command.
 verifyDepsBeforeRun: false
+
+patchedDependencies:
+  # Older selector engines still read node predicates from domutils.
+  domutils@4.1.2: patches/domutils@4.1.2.patch
